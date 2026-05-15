@@ -32,11 +32,21 @@ export class ProdutoController {
         return this.produtoService.create(produto);
     }
 
-    @Put()
+    // @Put()
+    // @HttpCode(HttpStatus.OK)
+    // update(@Body() produto: Produto): Promise<Produto> {
+    //     return this.produtoService.update(produto);
+    // }
+
+    @Put('/:id')
     @HttpCode(HttpStatus.OK)
-    update(@Body() produto: Produto): Promise<Produto> {
-        return this.produtoService.update(produto);
+    update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() produto: Produto
+    ): Promise<Produto> {
+    return this.produtoService.update(id, produto);
     }
+    
 
     @Delete('/:id')
     @HttpCode(HttpStatus.NO_CONTENT)

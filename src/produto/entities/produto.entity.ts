@@ -15,10 +15,6 @@ export class Produto {
   @Column({ length: 255 })
   descricao!: string;
 
-  @IsNotEmpty()
-  @Column("decimal", { precision: 10, scale: 2 })
-  preco!: number;
-
   @Column({ default: true })
   ativo!: boolean;
 
